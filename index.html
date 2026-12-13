@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espazo Libre — Guía paso a paso para liberar o teu móbil</title>
+  <meta name="description" content="Guía interactiva e accesible en galego para axudar a persoas maiores a liberar espazo no seu teléfono móbil paso a paso e con total seguridade." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-font-scale="1" data-contrast="normal" data-projector="false">
+  <a class="skip-link" href="#main-content">Ir ao contido principal</a>
+
+  <!-- Barra superior fixa de accesibilidade e navegación -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <button id="btn-home" class="brand-btn" type="button" aria-label="Volver ao inicio">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+              <rect x="7" y="2" width="22" height="32" rx="4" fill="#0F5C6E" stroke="#083B47" stroke-width="2"/>
+              <rect x="10" y="6" width="16" height="21" rx="2" fill="#E8F6F8"/>
+              <path d="M14 16.5L17 19.5L23 13.5" stroke="#1E7A4C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="18" cy="30.5" r="1.4" fill="#E8F6F8"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Espazo Libre</strong>
+            <small>Guía paso a paso</small>
+          </span>
+        </button>
+
+        <button id="btn-change-device" class="device-pill hidden" type="button" title="Cambiar de tipo de teléfono">
+          <span class="device-pill-icon" aria-hidden="true">📱</span>
+          <span id="current-device-label">Samsung</span>
+          <span class="pill-action">Cambiar</span>
+        </button>
+      </div>
+
+      <nav class="a11y-controls" aria-label="Controis de accesibilidade e aula">
+        <div class="control-group" role="group" aria-label="Tamaño da letra">
+          <button id="btn-font-dec" class="ctrl-btn" type="button" aria-label="Diminuír o tamaño da letra" title="Letra máis pequena">
+            A−
+          </button>
+          <span id="font-size-indicator" class="font-indicator" aria-live="polite">Normal</span>
+          <button id="btn-font-inc" class="ctrl-btn" type="button" aria-label="Aumentar o tamaño da letra" title="Letra máis grande">
+            A+
+          </button>
+        </div>
+
+        <button id="btn-contrast" class="ctrl-btn" type="button" aria-pressed="false" title="Activar modo de alto contraste">
+          <span aria-hidden="true">◐</span>
+          <span class="ctrl-label">Contraste</span>
+        </button>
+
+        <button id="btn-projector" class="ctrl-btn ctrl-btn-accent" type="button" aria-pressed="false" title="Adaptar pantalla para proxectar na aula">
+          <span aria-hidden="true">📽️</span>
+          <span class="ctrl-label">Modo Aula</span>
+        </button>
+
+        <button id="btn-glossary" class="ctrl-btn" type="button" title="Dicionario de palabras sinxelo">
+          <span aria-hidden="true">📖</span>
+          <span class="ctrl-label">Dicionario</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Barra de progreso global (visible dentro da guía) -->
+    <div id="global-progress-bar" class="global-progress hidden" aria-label="Progreso da limpeza">
+      <div class="global-progress-inner">
+        <span id="global-progress-text" class="progress-text">0 de 7 misións completadas</span>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track-aria">
+          <div id="global-progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <button id="btn-open-index" class="btn-link-compact" type="button">
+          📋 Ver todos os pasos
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-container" tabindex="-1">
+
+    <!-- VISTA 1: Benvida e selección de teléfono -->
+    <section id="view-welcome" class="view active" aria-labelledby="welcome-title">
+      <div class="welcome-hero">
+        <div class="safe-badge-hero">
+          <span aria-hidden="true">🛡️</span>
+          <span>Guía segura: non vas borrar nada importante sen confirmar ti primeiro</span>
+        </div>
+
+        <h1 id="welcome-title">Imos liberar espazo no teu móbil, sen présas e sen medo</h1>
+        <p class="welcome-lead">
+          Esta guía acompáñate paso a paso para quitar o que ocupa sitio sen facer falta
+          (vídeos reenviados, papeleira chea, descargas vellas...). Podes escoitar cada paso en voz alta.
+        </p>
+
+        <div class="welcome-voice-bar">
+          <button id="btn-welcome-speak" class="btn btn-voice" type="button">
+            <span class="voice-icon" aria-hidden="true">🔊</span>
+            <span class="voice-label">Escoitar a benvida</span>
+          </button>
+          <button id="btn-speed-toggle-welcome" class="btn btn-secondary-outline speed-toggle-btn" type="button" aria-pressed="false">
+            🐢 Ler máis amodiño
+          </button>
+        </div>
+      </div>
+
+      <div class="device-selection-box">
+        <h2 class="section-heading">Paso 1: Que teléfono tes?</h2>
+        <p class="section-subtitle">Preme no cadrado do teu móbil para mostrarche os nomes exactos dos teus botóns:</p>
+
+        <div class="device-grid" role="list">
+          <button class="device-card" type="button" data-device="samsung" role="listitem">
+            <div class="device-logo device-logo-samsung" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+                <rect x="11" y="4" width="26" height="40" rx="5" fill="#1428A0" stroke="#0B1868" stroke-width="2"/>
+                <rect x="14" y="9" width="20" height="29" rx="2" fill="#EBF0FF"/>
+                <circle cx="24" cy="6.8" r="1.2" fill="#9BB0FF"/>
+                <text x="24" y="26" text-anchor="middle" font-size="6.5" font-weight="bold" fill="#1428A0" font-family="sans-serif">Galaxy</text>
+              </svg>
+            </div>
+            <div class="device-info">
+              <strong>Samsung (Galaxy)</strong>
+              <span>Android de Samsung. A aplicación de fotos chámase <em>Galería</em>.</span>
+            </div>
+            <span class="device-arrow" aria-hidden="true">➜</span>
+          </button>
+
+          <button class="device-card" type="button" data-device="xiaomi" role="listitem">
+            <div class="device-logo device-logo-xiaomi" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+                <rect x="11" y="4" width="26" height="40" rx="5" fill="#FF6900" stroke="#B84A00" stroke-width="2"/>
+                <rect x="14" y="9" width="20" height="29" rx="2" fill="#FFF2E8"/>
+                <text x="24" y="26" text-anchor="middle" font-size="10" font-weight="bold" fill="#D45500" font-family="sans-serif">mi</text>
+              </svg>
+            </div>
+            <div class="device-info">
+              <strong>Xiaomi / Redmi / POCO</strong>
+              <span>Móbiles Xiaomi ou Redmi. A app de fotos chámase <em>Galería</em>.</span>
+            </div>
+            <span class="device-arrow" aria-hidden="true">➜</span>
+          </button>
+
+          <button class="device-card" type="button" data-device="android" role="listitem">
+            <div class="device-logo device-logo-android" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+                <rect x="11" y="4" width="26" height="40" rx="5" fill="#1E7A4C" stroke="#114C2E" stroke-width="2"/>
+                <rect x="14" y="9" width="20" height="29" rx="2" fill="#ECF8F1"/>
+                <circle cx="24" cy="23" r="6" fill="#1E7A4C"/>
+                <circle cx="22" cy="22" r="1" fill="#fff"/>
+                <circle cx="26" cy="22" r="1" fill="#fff"/>
+              </svg>
+            </div>
+            <div class="device-info">
+              <strong>Outro Android</strong>
+              <span>Motorola, OPPO, Realme, Nokia, Google ou se non sabes a marca.</span>
+            </div>
+            <span class="device-arrow" aria-hidden="true">➜</span>
+          </button>
+
+          <button class="device-card" type="button" data-device="iphone" role="listitem">
+            <div class="device-logo device-logo-iphone" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+                <rect x="11" y="4" width="26" height="40" rx="6" fill="#2C3440" stroke="#14181F" stroke-width="2"/>
+                <rect x="14" y="9" width="20" height="29" rx="3" fill="#F2F4F8"/>
+                <rect x="20" y="6" width="8" height="2" rx="1" fill="#687488"/>
+                <text x="24" y="27" text-anchor="middle" font-size="9" font-weight="bold" fill="#2C3440" font-family="sans-serif">iOS</text>
+              </svg>
+            </div>
+            <div class="device-info">
+              <strong>iPhone (Apple)</strong>
+              <span>Ten unha mazá na parte de atrás. A app de fotos chámase <em>Fotos</em>.</span>
+            </div>
+            <span class="device-arrow" aria-hidden="true">➜</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tarxeta tranquilizadora na portada -->
+      <div class="reassurance-grid">
+        <div class="info-card info-safe">
+          <h3>✅ Que NON se vai borrar nunca?</h3>
+          <ul>
+            <li>Os teus <strong>contactos</strong> e números de teléfono.</li>
+            <li>As túas <strong>chamadas</strong> nin as mensaxes de texto.</li>
+            <li>As túas <strong>fotos favoritas</strong> (ti decides sempre que borrar).</li>
+          </ul>
+        </div>
+
+        <div class="info-card info-tip">
+          <h3>💡 Como usar esta guía na clase ou na casa?</h3>
+          <ul>
+            <li>Le ou escoita <strong>un paso de cada vez</strong>.</li>
+            <li>Podes <strong>premer no debuxo do móbil</strong> para practicar antes de facelo no teu.</li>
+            <li>Se te equivocas nun menú, preme o botón <strong>Atrás</strong> do teu móbil e non pasa nada.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 2: Índice de misións (Mapa do curso) -->
+    <section id="view-dashboard" class="view" aria-labelledby="dashboard-title">
+      <div class="dashboard-header">
+        <div>
+          <span class="eyebrow" id="dashboard-device-badge">Guía adaptada para Samsung</span>
+          <h1 id="dashboard-title">O teu camiño para liberar espazo</h1>
+          <p class="section-subtitle">
+            Recomendámosche ir por orde (do máis sinxelo e seguro ao máis completo), pero podes entrar directamente no paso que precises.
+          </p>
+        </div>
+
+        <div class="dashboard-actions">
+          <button id="btn-continue-mission" class="btn btn-primary btn-large" type="button">
+            ▶ Comezar polo Paso 1
+          </button>
+          <button id="btn-reset-progress" class="btn btn-ghost" type="button" title="Poñer todas as misións sen facer">
+            ↺ Reiniciar progreso
+          </button>
+        </div>
+      </div>
+
+      <!-- Rexistro opcional de espazo Antes / Despois -->
+      <div class="storage-tracker-card">
+        <div class="tracker-title-row">
+          <h2>📊 O teu espazo antes e despois (opcional)</h2>
+          <p>Anota aquí o espazo ocupado ou libre ao empezar para ver canto gañas ao rematar.</p>
+        </div>
+        <div class="tracker-inputs">
+          <label class="tracker-field">
+            <span>Espazo libre ao <strong>empezar</strong> (en GB):</span>
+            <input id="input-storage-before" type="number" step="0.1" min="0" max="1000" placeholder="Ex: 1.5" />
+          </label>
+          <label class="tracker-field">
+            <span>Espazo libre ao <strong>rematar</strong> (en GB):</span>
+            <input id="input-storage-after" type="number" step="0.1" min="0" max="1000" placeholder="Ex: 6.2" />
+          </label>
+          <div id="tracker-result" class="tracker-result" aria-live="polite">
+            Anota os dous números para ver o espazo gañado.
+          </div>
+        </div>
+      </div>
+
+      <div id="missions-list" class="missions-grid" role="list">
+        <!-- Rellenado dinámicamente dende JS -->
+      </div>
+    </section>
+
+    <!-- VISTA 3: Guía paso a paso dunha misión -->
+    <section id="view-step" class="view" aria-labelledby="step-title">
+      <!-- Cabeceira da misión actual -->
+      <div class="mission-banner">
+        <div class="mission-banner-top">
+          <button id="btn-back-to-dashboard" class="btn btn-secondary-outline btn-compact" type="button">
+            ← Volver aos pasos
+          </button>
+          <div class="mission-meta">
+            <span id="mission-number-badge" class="badge-mission">Misión 1 de 7</span>
+            <span id="step-counter-badge" class="badge-step">Paso 1 de 4</span>
+          </div>
+        </div>
+        <h2 id="mission-name-banner" class="mission-banner-title">Nome da misión</h2>
+        <div id="step-dots" class="step-dots" aria-label="Pasos desta misión"></div>
+      </div>
+
+      <!-- Corpo principal do paso: Instrucións + Esquema visual interactivo -->
+      <div class="step-workspace">
+        <!-- Columna de instrucións -->
+        <article class="step-instruction-card">
+          <div class="step-card-header">
+            <span id="step-big-num" class="step-big-num" aria-hidden="true">1</span>
+            <h1 id="step-title" class="step-title">Título do paso</h1>
+          </div>
+
+          <!-- Barra de lectura en voz alta -->
+          <div class="voice-toolbar">
+            <button id="btn-step-speak" class="btn btn-voice" type="button">
+              <span class="voice-icon" aria-hidden="true">🔊</span>
+              <span class="voice-label">Escoitar este paso</span>
+            </button>
+            <button id="btn-speed-toggle-step" class="btn btn-secondary-outline speed-toggle-btn" type="button" aria-pressed="false">
+              🐢 Amodiño
+            </button>
+          </div>
+
+          <p id="step-description" class="step-description">
+            Descrición clara e sinxela do paso actual.
+          </p>
+
+          <!-- Lista de sub-accións moi concretas -->
+          <div id="step-bullets-box" class="step-bullets-box hidden">
+            <h3>Fai isto no teu móbil:</h3>
+            <ol id="step-bullets" class="step-bullets"></ol>
+          </div>
+
+          <!-- Caixa de tranquilidade (Modo seguro) -->
+          <div id="step-safe-box" class="callout callout-safe hidden" role="note">
+            <div class="callout-icon" aria-hidden="true">🛡️</div>
+            <div class="callout-content">
+              <strong>Podes estar tranquilo/a:</strong>
+              <p id="step-safe-text"></p>
+            </div>
+          </div>
+
+          <!-- Caixa de precaución (Ollo!) -->
+          <div id="step-warning-box" class="callout callout-warning hidden" role="alert">
+            <div class="callout-icon" aria-hidden="true">⚠️</div>
+            <div class="callout-content">
+              <strong>Ollo, revisa isto antes:</strong>
+              <p id="step-warning-text"></p>
+            </div>
+          </div>
+
+          <!-- Caixa de consello extra -->
+          <div id="step-tip-box" class="callout callout-tip hidden">
+            <div class="callout-icon" aria-hidden="true">💡</div>
+            <div class="callout-content">
+              <strong>Truco útil:</strong>
+              <p id="step-tip-text"></p>
+            </div>
+          </div>
+
+          <!-- Caixa interactiva para anotar espazo no Paso 0 / Paso final -->
+          <div id="step-storage-inline" class="inline-storage-box hidden">
+            <label for="inline-storage-input" id="inline-storage-label">Anota aquí cantos GB libres ves no teu móbil (opcional):</label>
+            <div class="inline-storage-row">
+              <input id="inline-storage-input" type="number" step="0.1" min="0" max="1000" placeholder="Ex: 2.4" />
+              <span class="unit-tag">GB libres</span>
+              <button id="btn-save-inline-storage" class="btn btn-secondary" type="button">Gardar</button>
+            </div>
+            <p id="inline-storage-feedback" class="inline-feedback" aria-live="polite"></p>
+          </div>
+        </article>
+
+        <!-- Columna do esquema visual do móbil -->
+        <aside class="step-visual-card" aria-label="Esquema visual da pantalla do móbil">
+          <div class="visual-header">
+            <span class="visual-badge" id="visual-device-tag">Pantalla de exemplo (Samsung)</span>
+            <p class="visual-hint">👆 <strong>Podes premer no botón marcado</strong> para practicar aquí sen medo.</p>
+          </div>
+
+          <div id="phone-mockup-container" class="phone-mockup-container">
+            <!-- Mockup xerado dinámicamente -->
+          </div>
+
+          <div id="practice-feedback" class="practice-feedback hidden" aria-live="polite">
+            ✅ Moi ben! Así mesmo tes que premer no teu móbil.
+          </div>
+        </aside>
+      </div>
+
+      <!-- Barra de navegación inferior moi grande -->
+      <div class="step-footer-nav">
+        <button id="btn-prev-step" class="btn btn-secondary btn-nav" type="button">
+          ← Paso anterior
+        </button>
+
+        <label class="step-confirm-check" id="step-confirm-wrapper">
+          <input type="checkbox" id="chk-step-done" />
+          <span>Xa o fixen no meu móbil</span>
+        </label>
+
+        <button id="btn-next-step" class="btn btn-primary btn-nav" type="button">
+          Seguinte paso →
+        </button>
+      </div>
+    </section>
+
+    <!-- VISTA 4: Pantalla de parabéns / resumo final -->
+    <section id="view-complete" class="view" aria-labelledby="complete-title">
+      <div class="complete-card">
+        <div class="complete-trophy" aria-hidden="true">🎉</div>
+        <h1 id="complete-title">Parabéns! Fixeches un traballo fantástico</h1>
+        <p class="welcome-lead">
+          Xa sabes limpar o teu teléfono con seguridade, sen medo a romper nada e sen depender de ninguén.
+        </p>
+
+        <div id="complete-storage-summary" class="complete-storage-summary hidden">
+          <!-- Rellenado dinámicamente se o usuario anotou os GB -->
+        </div>
+
+        <div class="summary-checklist-box">
+          <h2>Resumo do que aprendiches hoxe</h2>
+          <ul id="complete-missions-summary" class="complete-list"></ul>
+        </div>
+
+        <div class="monthly-habit-box">
+          <h2>📅 Consello para manter o móbil lixeiro (1 vez ao mes)</h2>
+          <ol>
+            <li><strong>Baleira a papeleira</strong> das fotos para que non quede chea.</li>
+            <li>Entra en <strong>WhatsApp → Xestionar almacenamento</strong> e borra os vídeos reenviados.</li>
+            <li>Borra vídeos longos ou fotos movidas que non queiras gardar.</li>
+          </ol>
+        </div>
+
+        <div class="complete-actions">
+          <button id="btn-print-summary" class="btn btn-primary btn-large" type="button">
+            🖨️ Imprimir folla resumo
+          </button>
+          <button id="btn-complete-dashboard" class="btn btn-secondary btn-large" type="button">
+            📋 Volver á lista de pasos
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Dicionario sinxelo de palabras -->
+  <div id="modal-glossary" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="glossary-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="glossary-title">📖 Dicionario sinxelo (sen palabras raras)</h2>
+        <button id="btn-close-glossary" class="btn-close-modal" type="button" aria-label="Pechar dicionario">✕ Pechar</button>
+      </div>
+      <div class="modal-body">
+        <dl class="glossary-list">
+          <div class="glossary-item">
+            <dt>💾 Almacenamento (Espazo)</dt>
+            <dd>É coma o <strong>armario</strong> do teu móbil. Cando está cheo de fotos, vídeos e aplicacións, o móbil vai lento e non deixa gardar cousas novas.</dd>
+          </div>
+          <div class="glossary-item">
+            <dt>📏 MB e GB (Megas e Xigas)</dt>
+            <dd>Son as medidas do tamaño das cousas. <strong>1 GB equivale a 1.000 MB</strong>. Unha foto ocupa pouco (uns 3 MB), pero un vídeo de 2 minutos pode ocupar coma 50 fotos xuntas!</dd>
+          </div>
+          <div class="glossary-item">
+            <dt>🗑️ Papeleira (Eliminado recentemente)</dt>
+            <dd>Cando borras unha foto, non desaparece ao instante: vai á papeleira durante 30 días por se te arrepintes. Mentres está aí, <strong>segue ocupando espazo</strong>.</dd>
+          </div>
+          <div class="glossary-item">
+            <dt>🧹 Caché</dt>
+            <dd>Son pequenos ficheiros temporais (coma follas de borrador ou po) que as aplicacións gardan para abrir máis rápido. <strong>Borrar a caché é seguro</strong>: non borra a túa conta nin as túas fotos.</dd>
+          </div>
+          <div class="glossary-item">
+            <dt>⬇️ Descargas</dt>
+            <dd>É o caixón onde o móbil garda os documentos que baixas de internet ou do correo (por exemplo, citas médicas en PDF, menús ou folletos).</dd>
+          </div>
+          <div class="glossary-item">
+            <dt>☁️ A Nube (Google Fotos / iCloud)</dt>
+            <dd>É un almacén seguro en internet onde se poden gardar copias das túas fotos para non perdelas se cambias de móbil.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmación de reinicio -->
+  <div id="modal-reset" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal-panel modal-panel-small">
+      <div class="modal-header">
+        <h2 id="reset-title">Reiniciar o progreso da guía?</h2>
+        <button id="btn-close-reset" class="btn-close-modal" type="button" aria-label="Pechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>Isto só limpa as marcas desta guía nesta pantalla (ideal se vas empezar cun novo grupo de alumnos). <strong>Non cambia nada no teu teléfono.</strong></p>
+        <div class="modal-actions">
+          <button id="btn-cancel-reset" class="btn btn-secondary" type="button">Cancelar</button>
+          <button id="btn-confirm-reset" class="btn btn-primary" type="button">Si, reiniciar guía</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Follas de scripts (orde importante para compatibilidade directa sen servidor) -->
+  <script defer src="js/data.js"></script>
+  <script defer src="js/mockups.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
